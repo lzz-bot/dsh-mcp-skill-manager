@@ -1,0 +1,61 @@
+{
+  "name": "dsh-mcp-skill-manager",
+  "version": "0.2.2",
+  "description": "Manage MCP servers and Agent Skills from DeepSeek Harness settings.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lzz-bot/dsh-mcp-skill-manager.git"
+  },
+  "homepage": "https://github.com/lzz-bot/dsh-mcp-skill-manager",
+  "bugs": {
+    "url": "https://github.com/lzz-bot/dsh-mcp-skill-manager/issues"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "mcp", "agent-skills"],
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "dsh": "0.2.3-alpha.2 || 0.2.3-alpha.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-atomic-write": "0.2.3-alpha.2 || 0.2.3-alpha.3",
+    "@deepseek-ai/dsh-skill-filesystem": "0.2.3-alpha.2 || 0.2.3-alpha.3"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-atomic-write": { "optional": true },
+    "@deepseek-ai/dsh-skill-filesystem": { "optional": true }
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "http.js",
+    "mcp.js",
+    "skills.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  }
+}
