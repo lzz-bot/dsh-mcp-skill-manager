@@ -371,7 +371,7 @@ window.__ModuleLoader__.load({
       return h('form', { className: 'dshMsm-form', onSubmit: event => { event.preventDefault(); submit() } },
         h('h3', null, add ? t('addMcp') : t('mcpEditTitle', { name: editor.name })),
         add && h('label', { className: 'dshMsm-field' }, t('name'), h(Input, {
-          value: editor.name, autoFocus: true, required: true, maxLength: 32, autoComplete: 'off',
+          value: editor.name, autoFocus: true, readOnly: busy, required: true, maxLength: 32, autoComplete: 'off',
           onChange: event => update({ name: event.target.value }),
         })),
         add && h('div', { className: 'dshMsm-actions', role: 'group', 'aria-label': t('template') },
@@ -380,7 +380,7 @@ window.__ModuleLoader__.load({
             key: transport, disabled: busy, onClick: () => update({ text: jsonText(template) }),
           }, t(transport === 'stdio' ? 'stdio' : 'http')))),
         h('label', { className: 'dshMsm-field' }, t('config'), h('textarea', {
-          value: editor.text, required: true, autoFocus: !add, spellCheck: false, autoCapitalize: 'off',
+          value: editor.text, required: true, readOnly: busy, autoFocus: !add, spellCheck: false, autoCapitalize: 'off',
           'aria-describedby': 'dshMsm-mcp-hint', onChange: event => update({ text: event.target.value }),
         })),
         h('p', { className: 'dshMsm-help', id: 'dshMsm-mcp-hint' }, t('mcpHint')),
@@ -590,7 +590,7 @@ window.__ModuleLoader__.load({
             h('p', null, t('linkedSkillSource')), h('code', null, editor.linkedSource),
             !viewing && h('p', null, t('linkedSkillHint'))),
           h('label', { className: 'dshMsm-field' }, t('skillDocument'), h('textarea', {
-            required: !viewing, readOnly: viewing, autoFocus: true, spellCheck: false, value: editor.document, rows: 10,
+            required: !viewing, readOnly: viewing || busy, autoFocus: true, spellCheck: false, value: editor.document, rows: 10,
             'aria-describedby': editor.action === 'create' ? 'dshMsm-skill-hint' : undefined,
             onChange: event => {
               const document = event.target.value

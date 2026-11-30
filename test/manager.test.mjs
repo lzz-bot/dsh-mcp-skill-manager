@@ -3,6 +3,7 @@ import { lstat, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } fro
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { boundedBody } from '../http.js'
 import { changeMcp, readMcp } from '../mcp.js'
 import { InstalledSkillStore, readSkillUpload, SkillStore } from '../skills.js'
 
@@ -68,6 +69,16 @@ test('folder upload rejects traversal, case aliases, and the disablement marker'
   }
 })
 
+test('canceling an upload releases a reader waiting on the body', { timeout: 1000 }, async () => {
+  const abort = new AbortController()
+  const body = new ReadableStream()
+  const read = boundedBody({ headers: new Headers(), body }, 1024, abort.signal)
+  assert.equal(body.locked, true)
+  abort.abort()
+  await assert.rejects(read, { name: 'AbortError' })
+  assert.equal(body.locked, false)
+})
+
 test('a skill bundle keeps resources across disablement and an edit while disabled', async t => {
   const temp = await mkdtemp(join(tmpdir(), 'dsh-mcp-skill-manager-test-'))
   t.after(() => rm(temp, { recursive: true, force: true }))
@@ -104,6 +115,29 @@ test('a skill bundle keeps resources across disablement and an edit while disabl
   await store.change({ action: 'remove', name, revision: active.revision }, signal)
   assert.deepEqual(await store.list(), [])
   assert.equal(invalidations, 5)
+})
+
+test('saving a managed Skill preserves edits made elsewhere during validation', async t => {
+  const temp = await mkdtemp(join(tmpdir(), 'dsh-skill-conflict-test-'))
+  t.after(() => rm(temp, { recursive: true, force: true }))
+  const installed = join(temp, 'skills', name, 'SKILL.md')
+  const elsewhere = document.replace('Read references', 'Use the updated references')
+  let editDuringValidation = false
+  const store = new SkillStore(temp, {
+    atomics: { withFileLock: (_path, run) => run(), writeFileAtomic: writeFile },
+    parse: async () => {
+      if (editDuringValidation) await writeFile(installed, elsewhere)
+      return { name, description: 'Summarize projects.' }
+    },
+    invalidate() {},
+    logger: { warn: assert.fail },
+  })
+  await store.change({ action: 'create', document }, signal)
+  const { revision } = await store.document(name, signal)
+  editDuringValidation = true
+  const save = { action: 'save', name, revision, document: document.replace('Read references', 'Review references') }
+  await assert.rejects(store.change(save, signal), { code: 'conflict' })
+  assert.equal(await readFile(installed, 'utf8'), elsewhere)
 })
 
 test('installed Skill edits and removals address the native installation and respect symbolic links', async t => {

@@ -11,6 +11,14 @@ Use **Settings → MCP and skills** in DeepSeek Harness to manage MCP servers fo
 
 ## Installation
 
+To install the release, enter this reference in **Plugins → Add plugin**.
+
+```text
+github:lzz-bot/dsh-mcp-skill-manager#v0.2.2
+```
+
+To install from a local checkout, use the following steps.
+
 1. Run `npm pack` from this repository's root.
 2. In **Plugins → Add plugin**, enter the absolute path to the resulting `.tgz`. To install directly from a checkout, enter the absolute path to the repository root.
 3. Open **Settings → MCP and skills**. The section has **MCP servers** and **Skills** tabs.
@@ -49,7 +57,7 @@ Skills created or imported from the page are stored in `$DSH_HOME/profiles/<prof
 
 The Cordis bundle loads the host entry and contributes a page to the DSH Settings slot through its client entry. DSH Connection enforces source checks, authentication, and owner access on the management routes. Disabling the bundle removes its settings page and Skill provider. DSH continues to load the MCP configuration written to the profile. [Bundle patch](cordis.patch.yml) · [Host entry](index.js) · [Client entry](client.js) · [DSH settings extension guide](https://deepseek-harness.github.io/deepseek-harness/en/reference/cookbook/adding-a-settings-card)
 
-Run `npm test` to check MCP per-entry Settings mutations, upload paths, the lifecycle of managed Skill files, and edits and deletions of native installations. The tests use mock services and temporary directories. The installed DSH runtime supplies both peer packages.
+Run `npm test` to check MCP per-entry Settings mutations, upload validation and cancellation, Skill editing conflicts, and the lifecycle of managed and native Skill installations. The tests use mock services and temporary directories. The installed DSH runtime supplies both peer packages.
 
 ## License and project status
 

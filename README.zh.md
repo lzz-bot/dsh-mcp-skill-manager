@@ -11,6 +11,14 @@
 
 ## 安装
 
+要安装此版本，请在「插件 → 添加插件」中填写以下引用。
+
+```text
+github:lzz-bot/dsh-mcp-skill-manager#v0.2.2
+```
+
+也可以从本地源码安装。
+
 1. 在本仓库根目录运行 `npm pack`。
 2. 打开「插件 → 添加插件」，填写生成的 `.tgz` 文件的绝对路径。直接从源码安装时，填写仓库根目录的绝对路径。
 3. 打开「设置 → MCP 与技能」，进入「MCP 服务器」或「技能」页签。
@@ -49,7 +57,7 @@ DSH 在连接时解析凭据引用。可以通过 DSH 的凭据提供方或宿�
 
 Cordis 组合包加载宿主入口，并通过客户端入口在 DSH Settings slot 中注册页面。DSH Connection 为管理接口执行来源检查、认证和所有者权限校验。停用插件会撤下设置入口和托管技能提供方。DSH 会继续加载已写入 profile 的 MCP 配置。[组合包补丁](cordis.patch.yml) · [宿主入口](index.js) · [客户端入口](client.js) · [DSH 设置扩展指南](https://deepseek-harness.github.io/deepseek-harness/reference/cookbook/adding-a-settings-card)
 
-`npm test` 验证 MCP Settings 的逐项修改、上传路径、托管技能文件生命周期，以及原生安装的编辑与删除。测试使用模拟服务和临时目录。DSH 运行时提供所需的两个 peer 包。
+`npm test` 验证 MCP Settings 的逐项修改、上传校验与取消、技能编辑冲突，以及托管技能和原生安装的文件生命周期。测试使用模拟服务和临时目录。DSH 运行时提供所需的两个 peer 包。
 
 ## 许可证与项目声明
 

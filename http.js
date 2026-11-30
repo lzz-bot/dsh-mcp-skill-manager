@@ -22,20 +22,28 @@ export function isRecord(value) {
 export async function boundedBody(request, limit, signal) {
   if (Number(request.headers.get('content-length')) > limit) throw new RequestError(413, 'too-large')
   if (request.body === null) throw new RequestError(400, 'invalid-request')
+  signal.throwIfAborted()
   const reader = request.body.getReader()
+  // Releasing rejects a pending read and leaves the Connection bridge in charge of closing the HTTP request.
+  const onAbort = () => reader.releaseLock()
+  signal.addEventListener('abort', onAbort, { once: true })
   const chunks = []
   let size = 0
   try {
     while (true) {
-      signal.throwIfAborted()
       const { done, value } = await reader.read()
+      signal.throwIfAborted()
       if (done) break
       size += value.byteLength
       if (size > limit) throw new RequestError(413, 'too-large')
       chunks.push(value)
     }
     return Buffer.concat(chunks, size)
+  } catch (error) {
+    signal.throwIfAborted()
+    throw error
   } finally {
+    signal.removeEventListener('abort', onAbort)
     reader.releaseLock()
   }
 }

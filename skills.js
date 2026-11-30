@@ -260,6 +260,8 @@ export class SkillStore {
         case 'save':
           checkDocument(document)
           return this.stagedSkill([[SKILL_DOCUMENT, document]], name, signal, async () => {
+            if ((await this.state(name))?.revision !== revision) throw new RequestError(409, 'conflict')
+            signal.throwIfAborted()
             await this.atomics.writeFileAtomic(item.file, document, { mode: 0o600 })
             return { name }
           })
@@ -272,6 +274,8 @@ export class SkillStore {
         }
         case 'remove':
           return this.withStage(async (_stage, draft) => {
+            if ((await this.state(name))?.revision !== revision) throw new RequestError(409, 'conflict')
+            signal.throwIfAborted()
             await rename(item.folder, draft)
             this.invalidate()
             return { name }
@@ -418,6 +422,7 @@ export class InstalledSkillStore extends SkillStore {
       if (item.linkedSource && body.writeLinkedSource !== true) throw new RequestError(409, 'linked-skill-confirm')
       return this.stagedSkill([[SKILL_DOCUMENT, document]], item.name, signal, async () => {
         if ((await this.installation(installation))?.revision !== revision) throw new RequestError(409, 'conflict')
+        signal.throwIfAborted()
         await this.atomics.writeFileAtomic(item.documentPath, document, { mode: item.mode })
         return { name: item.name }
       })
