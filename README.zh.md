@@ -6,7 +6,7 @@
 
 ## 运行要求
 
-- DeepSeek Harness `0.2.3-alpha.2` 或 `0.2.3-alpha.3`。DSH 在安装或加载插件包时检查 `engines.dsh`。[软件包声明](package.json) · [DSH 发布记录](https://github.com/deepseek-ai/deepseek-harness/releases)
+- DeepSeek Harness `0.2.3-alpha.2` 及 `0.2.3` alpha 线后续版本（已在 `0.2.3-alpha.2` 至 `0.2.3-alpha.4` 验证）。DSH 在安装或加载插件包时检查 `engines.dsh`。[软件包声明](package.json) · [DSH 发布记录](https://github.com/deepseek-ai/deepseek-harness/releases)
 - 桌面或 Web profile，需提供 DSH 的 Settings、MCP 管理器和 Skills 服务。管理操作需要 DSH 所有者权限。
 
 ## 安装
@@ -14,7 +14,7 @@
 要安装此版本，请在「插件 → 添加插件」中填写以下引用。
 
 ```text
-github:lzz-bot/dsh-mcp-skill-manager#v0.2.2
+github:lzz-bot/dsh-mcp-skill-manager#v0.2.3
 ```
 
 也可以从本地源码安装。
