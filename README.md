@@ -6,7 +6,7 @@ Use **Settings → MCP and skills** in DeepSeek Harness to manage MCP servers fo
 
 ## Requirements
 
-- DeepSeek Harness `0.2.3-alpha.2` or later in the `0.2.3` alpha line (tested with `0.2.3-alpha.2` through `0.2.3-alpha.4`). DSH checks `engines.dsh` when installing or loading the bundle. [Package manifest](package.json) · [DSH releases](https://github.com/deepseek-ai/deepseek-harness/releases)
+- DeepSeek Harness `0.2.3-alpha.2` through the `0.2.3` line, or `0.3.0-alpha.1` and later in the `0.3` line (tested with `0.2.3-alpha.2` through `0.3.0-alpha.1`). DSH checks `engines.dsh` when installing or loading the bundle. [Package manifest](package.json) · [DSH releases](https://github.com/deepseek-ai/deepseek-harness/releases)
 - A Desktop or Web profile with the DSH Settings, MCP manager, and Skills services. Management requires DSH owner access.
 
 ## Installation

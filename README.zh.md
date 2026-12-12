@@ -6,7 +6,7 @@
 
 ## 运行要求
 
-- DeepSeek Harness `0.2.3-alpha.2` 及 `0.2.3` alpha 线后续版本（已在 `0.2.3-alpha.2` 至 `0.2.3-alpha.4` 验证）。DSH 在安装或加载插件包时检查 `engines.dsh`。[软件包声明](package.json) · [DSH 发布记录](https://github.com/deepseek-ai/deepseek-harness/releases)
+- DeepSeek Harness `0.2.3-alpha.2` 及 `0.2.3` line 后续版本，或 `0.3.0-alpha.1` 及 `0.3` line 后续版本（已在 `0.2.3-alpha.2` 至 `0.3.0-alpha.1` 验证）。DSH 在安装或加载插件包时检查 `engines.dsh`。[软件包声明](package.json) · [DSH 发布记录](https://github.com/deepseek-ai/deepseek-harness/releases)
 - 桌面或 Web profile，需提供 DSH 的 Settings、MCP 管理器和 Skills 服务。管理操作需要 DSH 所有者权限。
 
 ## 安装
