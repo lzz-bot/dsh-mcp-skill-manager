@@ -1,6 +1,6 @@
 {
   "name": "dsh-mcp-skill-manager",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Manage MCP servers and Agent Skills from DeepSeek Harness settings.",
   "license": "MIT",
   "repository": {
@@ -17,11 +17,11 @@
     "test": "node --test"
   },
   "engines": {
-    "dsh": "^0.2.3-alpha.2 || ^0.3.0-alpha.1"
+    "dsh": "^0.2.3-alpha.2 || ^0.3.0-alpha.1 || ^0.4.0-alpha.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-atomic-write": "^0.2.3-alpha.2 || ^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-skill-filesystem": "^0.2.3-alpha.2 || ^0.3.0-alpha.1"
+    "@deepseek-ai/dsh-atomic-write": "^0.2.3-alpha.2 || ^0.3.0-alpha.1 || ^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-skill-filesystem": "^0.2.3-alpha.2 || ^0.3.0-alpha.1 || ^0.4.0-alpha.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-atomic-write": { "optional": true },
